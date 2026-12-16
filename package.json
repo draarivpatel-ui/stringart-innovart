@@ -1,0 +1,14 @@
+{
+  "name": "stringart-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Standalone zero-dependency offline string art fabrication studio",
+  "type": "commonjs",
+  "scripts": {
+    "check": "node scripts/check_syntax.mjs",
+    "test": "node --test tests/stringart.test.mjs",
+    "verify": "node scripts/verify.mjs"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

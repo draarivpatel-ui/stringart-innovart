@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f4ed">
+  <title>StringArt Studio</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to studio</a>
+  <header class="app-header">
+    <div class="title-block">
+      <p class="eyebrow">InnovArt 2027 offline fabrication studio</p>
+      <h1>StringArt</h1>
+      <p class="lede">Geometric nail looms, envelope curves, winding paths, thread budgets, and nail force analysis.</p>
+    </div>
+    <div class="header-actions" aria-label="Studio actions">
+      <button type="button" id="themeToggle" aria-pressed="false">Dark mode</button>
+      <button type="button" id="printButton">Print fabrication brief</button>
+    </div>
+  </header>
+
+  <main id="main" class="studio-grid">
+    <section class="panel control-panel" aria-labelledby="setupHeading">
+      <div class="panel-heading">
+        <p class="section-kicker">Design</p>
+        <h2 id="setupHeading">Frame and layers</h2>
+      </div>
+
+      <form id="frameForm" class="stacked-form">
+        <label>
+          Iconic preset
+          <select id="presetSelect">
+            <option value="custom">Custom workspace</option>
+          </select>
+        </label>
+        <div class="field-grid">
+          <label>
+            Frame geometry
+            <select id="frameType">
+              <option value="circle">Circle</option>
+              <option value="polygon">Polygon</option>
+              <option value="parabolic-axes">Parabolic axes</option>
+            </select>
+          </label>
+          <label>
+            Board mm
+            <input id="boardMm" type="number" min="0.1" step="1" inputmode="decimal">
+          </label>
+          <label>
+            Nails
+            <input id="nailCount" type="number" min="16" max="360" step="1" inputmode="numeric">
+          </label>
+          <label>
+            Polygon sides
+            <input id="sides" type="number" min="3" max="12" step="1" inputmode="numeric">
+          </label>
+          <label>
+            Knot allowance mm
+            <input id="knotAllowanceMm" type="number" min="0" step="1" inputmode="decimal">
+          </label>
+          <label>
+            Nail diameter mm
+            <input id="nailDiameterMm" type="number" min="0.1" step="0.1" inputmode="decimal">
+          </label>
+        </div>
+      </form>
+
+      <div class="layer-editor-head">
+        <h3>Color layers</h3>
+        <button type="button" id="addLayerButton">Add layer</button>
+      </div>
+      <div id="layerEditor" class="layer-editor" aria-live="polite"></div>
+      <p id="validationStatus" class="status-message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="panel loom-panel" aria-labelledby="loomHeading">
+      <div class="panel-heading loom-heading-row">
+        <div>
+          <p class="section-kicker">Loom</p>
+          <h2 id="loomHeading">Live layered string art</h2>
+        </div>
+        <div class="toolbar" aria-label="Canvas display options">
+          <label class="check-label"><input id="showNumbers" type="checkbox"> Nail numbers</label>
+          <label class="check-label"><input id="stressOverlay" type="checkbox"> Stress heatmap</label>
+        </div>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="loomCanvas" tabindex="0" role="img" aria-label="Interactive string art loom. Use left and right arrow keys to scrub winding progress."></canvas>
+      </div>
+      <div class="scrubber-row">
+        <label for="progressScrubber">Winding progress</label>
+        <input id="progressScrubber" type="range" min="0" max="100" step="0.1" value="100">
+        <output id="progressOutput" for="progressScrubber">100%</output>
+      </div>
+      <dl id="metricsGrid" class="metrics-grid" aria-label="Fabrication metrics"></dl>
+      <div id="warningList" class="warning-list" aria-live="polite"></div>
+    </section>
+
+    <section class="panel chart-panel" aria-labelledby="chartHeading">
+      <div class="panel-heading">
+        <p class="section-kicker">Physics</p>
+        <h2 id="chartHeading">Nail tension and degree distribution</h2>
+      </div>
+      <div class="canvas-wrap chart-wrap">
+        <canvas id="tensionChart" role="img" aria-label="Polar chart of radial nail pull force in Newtons around the nail index ring"></canvas>
+      </div>
+      <p id="stressSummary" class="small-note"></p>
+    </section>
+
+    <section class="panel export-panel" aria-labelledby="exportHeading">
+      <div class="panel-heading">
+        <p class="section-kicker">Fabrication</p>
+        <h2 id="exportHeading">Exports and workspace</h2>
+      </div>
+      <div class="export-grid">
+        <button type="button" id="exportSvgButton">Download SVG vector</button>
+        <button type="button" id="exportCsvButton">Download CSV tables</button>
+        <button type="button" id="exportMarkdownButton">Download maker sheet</button>
+        <button type="button" id="exportJsonButton">Download JSON workspace</button>
+        <label class="import-label">
+          Import JSON workspace
+          <input id="importJsonInput" type="file" accept="application/json,.json">
+        </label>
+      </div>
+      <pre id="fabricationSummary" class="fabrication-summary" tabindex="0"></pre>
+    </section>
+  </main>
+
+  <noscript>
+    <p class="noscript-note">StringArt Studio needs JavaScript because all geometry, physics, and export generation run locally in the browser.</p>
+  </noscript>
+  <script src="src/stringart_engine.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>
