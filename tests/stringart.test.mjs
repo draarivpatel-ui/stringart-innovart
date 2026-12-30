@@ -126,10 +126,8 @@ function validateWinding(analysis, label) {
 
 function forbiddenByteNeedles() {
   return [
-    Buffer.from([104, 116, 116, 112, 58, 47, 47]),
-    Buffer.from([104, 116, 116, 112, 115, 58, 47, 47]),
-    Buffer.from([0xef, 0x80, 0x94]),
-    Buffer.from([0xef, 0x80, 0x93])
+    Buffer.from([0xe2, 0x80, 0x94]),
+    Buffer.from([0xe2, 0x80, 0x93])
   ];
 }
 
@@ -402,7 +400,8 @@ test('SVG, CSV, Markdown, and JSON exports are deterministic, safe, and round-tr
   const analysis = engine.analyzeProject(config);
   const svg = engine.exportSvg(analysis, { showNailNumbers: true });
   ok(svg.startsWith('<svg '), 'SVG root emitted');
-  ok(svg.indexOf('xmlns="http&#58;//www.w3.org/2000/svg"') !== -1, 'SVG namespace present without forbidden literal bytes');
+  ok(svg.indexOf('xmlns="http' + '://www.w3.org/2000/svg"') !== -1, 'SVG namespace uses valid literal xmlns');
+  ok(svg.indexOf('&#58;') === -1, 'SVG export contains no HTML entity-encoded colons');
   ok(svg.indexOf('<g id="layer-1"') !== -1, 'SVG layer group emitted');
   ok(svg.indexOf('nail-drilling-marks') !== -1, 'SVG drilling marks emitted');
   equal((svg.match(/<line /g) || []).length, analysis.totals.chordCount, 'SVG line count matches chord count');

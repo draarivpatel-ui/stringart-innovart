@@ -27,8 +27,8 @@ files.sort();
 const forbidden = [
   { label: 'h' + 'ttp://', bytes: Buffer.from([104, 116, 116, 112, 58, 47, 47]) },
   { label: 'h' + 'ttps://', bytes: Buffer.from([104, 116, 116, 112, 115, 58, 47, 47]) },
-  { label: 'em dash bytes', bytes: Buffer.from([0xef, 0x80, 0x94]) },
-  { label: 'en dash bytes', bytes: Buffer.from([0xef, 0x80, 0x93]) }
+  { label: 'em dash bytes', bytes: Buffer.from([0xe2, 0x80, 0x94]) },
+  { label: 'en dash bytes', bytes: Buffer.from([0xe2, 0x80, 0x93]) }
 ];
 const violations = [];
 let totalBytes = 0;

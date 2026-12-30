@@ -1,7 +1,7 @@
 /* Offline-first cache for StringArt Studio. */
 "use strict";
 
-const CACHE_NAME = "stringart-studio-v1";
+const CACHE_NAME = "stringart-studio-v2";
 const CORE_ASSETS = [
   "./",
   "./index.html",

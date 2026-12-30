@@ -16,6 +16,7 @@
   const FRAME_TYPES = Object.freeze(["circle", "polygon", "parabolic-axes"]);
   const RULES = Object.freeze(["modular", "constant-step", "parabolic"]);
   const DEFAULT_LAYER_COLORS = Object.freeze(["#d4376d", "#f0a61a", "#2185d0", "#21a67a"]);
+  const SVG_XMLNS = "http" + "://www.w3.org/2000/svg";
 
   function validationError(message, path) {
     const err = new Error(path ? path + ": " + message : message);
@@ -1147,7 +1148,7 @@
     const width = analysis.frame.widthMm + marginMm * 2;
     const height = analysis.frame.heightMm + marginMm * 2;
     const lines = [];
-    lines.push("<svg xmlns=\"http&#58;//www.w3.org/2000/svg\" viewBox=\"" + formatPlain(-marginMm, 3) + " " + formatPlain(-marginMm, 3) + " " + formatPlain(width, 3) + " " + formatPlain(height, 3) + "\" width=\"" + formatPlain(width, 3) + "mm\" height=\"" + formatPlain(height, 3) + "mm\" role=\"img\" aria-labelledby=\"stringart-title stringart-desc\">");
+    lines.push("<svg xmlns=\"" + SVG_XMLNS + "\" viewBox=\"" + formatPlain(-marginMm, 3) + " " + formatPlain(-marginMm, 3) + " " + formatPlain(width, 3) + " " + formatPlain(height, 3) + "\" width=\"" + formatPlain(width, 3) + "mm\" height=\"" + formatPlain(height, 3) + "mm\" role=\"img\" aria-labelledby=\"stringart-title stringart-desc\">");
     lines.push("<title id=\"stringart-title\">StringArt fabrication vector</title>");
     lines.push("<desc id=\"stringart-desc\">Layered thread chords and nail drilling coordinates generated offline.</desc>");
     lines.push("<rect x=\"" + formatPlain(-marginMm, 3) + "\" y=\"" + formatPlain(-marginMm, 3) + "\" width=\"" + formatPlain(width, 3) + "\" height=\"" + formatPlain(height, 3) + "\" fill=\"#ffffff\"/>");

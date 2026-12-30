@@ -2,6 +2,8 @@
 
 StringArt is a standalone, zero-dependency, offline-first geometric nail-loom, envelope-curve, and craft fabrication studio created for InnovArt 2027. It runs entirely in the browser and includes a deterministic CommonJS and browser-compatible geometry engine.
 
+AI coding tools wrote most of the code and tests under human direction.
+
 ## What it does
 
 - Computes exact millimeter nail coordinates for circle, polygon, and four-quadrant parabolic-axis frames.
